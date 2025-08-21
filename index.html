@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Challenge1 FigmaToCode</title>
+    <link rel="stylesheet" href="dist/output.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="">
+    <!-- Navbar Tailwind -->
+    <header class="flex justify-between items-center bg-black px-6">
+      <nav class="top-0 left-0 w-full text-white z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+          <!-- Logo -->
+          <a href="#" class="flex items-center">
+            <img src="src/img/Navbar_Brand.png" alt="Logo" class="h-8 w-auto"/>
+          </a>
+
+          <!-- Burger button (mobile) -->
+          <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+
+          <!-- Navigation links + CTA (desktop) -->
+          <div class="hidden md:flex items-center space-x-10">
+            <ul class="flex space-x-12">
+              <li><a href="#" class="hover:underline">Features</a></li>
+              <li><a href="#" class="hover:underline">Pricing</a></li>
+              <li><a href="#" class="hover:underline">About us</a></li>
+            </ul>
+            <div class="flex space-x-12">
+              <a href="#" class="bg-white text-black px-4 py-2 rounded-full hover:bg-gray-200 transition">Download the app</a>
+              <a href="#" class="border border-white px-4 py-2 rounded-full hover:bg-white hover:text-black transition">Talk to an expert</a>
+            </div>
+          </div>
+        </div>
+        <!--Offcanvas menu (mobile only) -->
+        <div id="mobile-menu" class="md:hidden bg-gray-900 text-white px-4 py-6 space-y-4 hidden">
+          <h5 class="text-lg font-semibold">Dark offcanvas</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="block hover:underline">Features</a></li>
+            <li><a href="#" class="block hover:underline">Pricing</a></li>
+            <li><a href="#" class="block hover:underline">About us</a></li>
+          </ul>
+          <div class="pt-4 space-y-2">
+            <a href="#" class="block w-full border border-white px-4 py-2 rounded-full hover:bg-white hover:text-black" >Talk to an expert</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- section hero_stack -->
+    <section  class="relative min-h-screen flex items-center justify-center px-4 bg-black overflow-hidden py-8">
+      <img src="src/img/hero_stack.jpg" alt="Hero background" class="absolute top-0 left-0 w-full h-full object-cover z-0"/>
+      <div class="absolute inset-0 bg-black/60 backdrop-blur-md z-10"></div>
+      <div class="relative z-20 flex flex-col items-center text-center max-w-3xl mt-15 space-y-6">
+        <span class="text-sm text-white/80 border border-white/80 px-3 py-1 rounded-full">
+          We just raised $20M in Series B.
+          <a href="#" class="underline text-white">Learn more</a>
+        </span>
+
+        <h2 class="text-6xl text-white font-bold bg-gradient-to-r">  Modern analytics <br />for the modern world </h2>
+        <p class="text-[#ECECECA6] text-base md:text-lg leading-relaxed">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. <br />
+          Suspendisse varius enim in eros elementum tristique.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+          <a
+            href="#"
+            class="bg-white text-black px-6 py-3 rounded-full hover:bg-gray-200 transition"
+          >
+            Download the app
+          </a>
+          <a
+            href="#"
+            class="border border-white text-white px-6 py-3 rounded-full hover:bg-white hover:text-black transition"
+          >
+            Talk to an expert
+          </a>
+        </div>
+
+        <!-- Image dashboard -->
+        <div class="mt-8 relative">
+          <div
+            class="absolute inset-0 blur-2xl rounded-2xl bg-purple-500 opacity-10 scale-105 z-0"
+          ></div>
+          <img
+            src="src/img/dashboard.png"
+            alt="Dashboard Preview"
+            class="relative z-10 mx-auto w-full rounded-xl shadow-xl"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Logos partenaires -->
+    <section class="bg-black py-16 px-4 text-center bg-primary">
+      <p class="text-white/60 text-sm md:text-base mb-8">
+        Trusted by teams at over 1,000 of the world’s leading organizations
+      </p>
+
+      <div class="flex flex-wrap justify-center items-center gap-8">
+        <img
+          src="src/img/Logo Wrapper.png"
+          alt="Dell"
+          class="w-auto inline-block"
+        />
+        <img
+          src="src/img/Logo Wrapper-1.png"
+          alt="Zendesk"
+          class="w-auto inline-block"
+        />
+        <img
+          src="src/img/Logo Wrapper-2.png"
+          alt="Rakuten"
+          class="w-auto inline-block"
+        />
+        <img
+          src="src/img/Logo Wrapper-3.png"
+          alt="NCR"
+          class="w-auto inline-block"
+        />
+        <img
+          src="src/img/Logo Wrapper-4.png"
+          alt="Lattice"
+          class="w-auto inline-block"
+        />
+        <img
+          src="src/img/Logo Wrapper-5.png"
+          alt="Lattice"
+          class="w-auto inline-block"
+        />
+        <img
+          src="src/img/Logo Wrapper-6.png"
+          alt="Lattice"
+          class="w-auto inline-block"
+        />
+      </div>
+    </section>
+
+    <!-- feature Logos partenaires -->
+    <section
+      class="bg-[#0F0B1D] min-h-screen px-4 py-16 flex flex-col items-center"
+    >
+      <!-- Header -->
+      <div class="text-center max-w-3xl mb-16">
+        <h1 class="text-4xl md:text-5xl font-semibold text-white mb-4">
+          Features that <br />
+          work for your <br />
+          future.
+        </h1>
+        <p class="text-gray-300 text-base md:text-lg">
+          Check out our amazing features and experience the <br />
+          power of Visualflow for yourself.
+        </p>
+      </div>
+
+      <!-- Top Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 w-full max-w-6xl">
+        <!-- Card 1 -->
+        <div class="relative">
+          <div
+            class="absolute inset-0 bg-purple-500 opacity-20 blur-2xl rounded-xl"
+          ></div>
+          <div class="relative bg-[#1A1430] rounded-xl p-6 shadow-lg">
+            <h2 class="text-xl font-semibold text-white mb-4">
+              Analytics Dashboard
+            </h2>
+            <p class="text-gray-300 text-sm mb-4">
+              Our Analytics Dashboard provides a clear and intuitive interface
+              <br />for you to easily analyze your data. From customizable
+              graphs to <br />
+              real-time data updates, our dashboard offers everything you <br />
+              need to gain valuable insights.
+            </p>
+            <a href="#" class="text-purple-400 hover:underline text-sm"
+              >View dashboard</a
+            >
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="relative">
+          <div
+            class="absolute inset-0 bg-purple-500 opacity-20 blur-2xl rounded-xl"
+          ></div>
+          <div class="relative bg-[#1A1430] rounded-xl p-6 shadow-lg">
+            <h2 class="text-xl font-semibold text-white mb-4">
+              Digital Credit Tokens
+            </h2>
+            <p class="text-gray-300 text-sm mb-4">
+              Reward your customers and incentivize engagement with our <br />
+              innovative digital credit tokens. Our tokens can be customized to
+              <br />
+              match your branding, and are a flexible and scalable way to drive
+              <br />
+              customer loyalty and encourage repeat business.
+            </p>
+            <a href="#" class="text-purple-400 hover:underline text-sm"
+              >View tokens</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Card -->
+      <div class="">
+        <div
+          class="absolute inset-0 bg-purple-500 opacity-20 blur-2xl rounded-xl"
+        ></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 w-full max-w-6xl bg-[#1A1430] rounded-xl p-6 shadow-lg">
+          <div class="card">
+            <h2 class="text-xl font-semibold text-white mb-4">
+              Code collaboration
+            </h2>
+            <p class="text-gray-300 text-sm mb-4">
+              Our code collaboration tool is designed to help you and your team
+              work together efficiently. Share code, review changes, and
+              collaborate in real-time to build better software.
+            </p>
+            <a
+              href="#"
+              class="text-purple-400 hover:underline text-sm mb-4 block"
+              >View code collaboration</a
+            >
+          </div>
+
+          <div class="card">
+            <img
+              src="src/img/DigitalToken.png"
+              alt="Code snippet"
+              class="rounded-lg w-full object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="bg-[#1A1430] text-white py-20 px-4 flex flex-col items-center text-center">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl md:text-4xl font-semibold mb-6">
+          Our powerful analytics provides invaluable insights.
+        </h2>
+        <p class="text-gray-300 text-base md:text-lg mb-8">
+          Unlock the power of data with our cutting-edge analytics product. Get instant insights with our user-friendly Analytics Dashboard and take advantage of our innovative digital credit tools to engage your customers and incentivize engagement.
+        </p>
+        <button class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-6 rounded-full transition duration-300">
+          Download the app
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0F0B1D] text-gray-300 py-16 px-6 md:px-12">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+        
+        <!-- Contact -->
+        <div>
+          <h3 class="text-white font-semibold mb-4">Contact</h3>
+          <p>Work inquiries: <a href="mailto:work@vaultflow.com" class="text-purple-400 hover:underline">work@vaultflow.com</a></p>
+          <p>PR and speaking: <a href="mailto:press@vaultflow.com" class="text-purple-400 hover:underline">press@vaultflow.com</a></p>
+          <p>New business: <a href="mailto:newbusiness@vaultflow.com" class="text-purple-400 hover:underline">newbusiness@vaultflow.com</a></p>
+        </div>
+
+        <!-- Careers -->
+        <div>
+          <h3 class="text-white font-semibold mb-4">Careers</h3>
+          <p><a href="mailto:careers@vaultflow.com" class="text-purple-400 hover:underline">careers@vaultflow.com</a></p>
+        </div>
+
+        <!-- Address -->
+        <div>
+          <h3 class="text-white font-semibold mb-4">Address</h3>
+          <p>203 7th Street, Floor 2<br>San Francisco, CA 94103</p>
+        </div>
+
+        <!-- Social -->
+        <div>
+          <h3 class="text-white font-semibold mb-4">Social</h3>
+          <ul>
+            <li><a href="#" class="text-purple-400 hover:underline">Twitter</a></li>
+            <li><a href="#" class="text-purple-400 hover:underline">Instagram</a></li>
+            <li><a href="#" class="text-purple-400 hover:underline">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="mt-12 text-center text-xs text-gray-500">
+        © 2023 Vaultflow. All Rights Reserved.
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
