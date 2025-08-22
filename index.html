@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Challenge1 FigmaToCode</title>
-    <!-- <link rel="stylesheet" href="dist/output.css" /> -->
-    <!-- <link rel="stylesheet" href="style.css" /> -->
+   <link rel="icon" href="src/img/icon.png" type="image/png">
+   <title>Challenge1 FigmaToCode</title>
     <link rel="stylesheet" href="tailwind.css" />
   </head>
+
+
   <body class="">
     <!-- Navbar Tailwind -->
     <header class="flex justify-between items-center bg-black px-6">
@@ -83,301 +84,209 @@
       </nav>
     </header>
 
-    <!-- section hero_stack -->
-    <section
-      class="relative min-h-screen flex items-center justify-center bg-black overflow-hidden py-8"
-      >
-      <img
-        src="src/img/hero_stack.jpg"
-        alt="Hero background"
-        class="absolute top-0 left-0 w-full h-full object-cover z-0"
-      />
+    <!--  Section Hero Stack -->
+    <section class="relative min-h-screen flex items-center justify-center bg-black overflow-hidden py-8">
+      <!-- Background Image -->
+      <img src="src/img/hero_stack.jpg" alt="Hero background" class="absolute top-0 left-0 w-full h-full object-cover z-0" />
+      
+      <!-- Overlay -->
       <div class="absolute inset-0 bg-black/60 backdrop-blur-md z-10"></div>
-      <div
-        class="relative z-20 flex flex-col items-center text-center max-w-3xl mt-15 space-y-6"
-      >
-        <span
-          class="text-sm text-white/80 border border-white/80 px-3 py-1 rounded-full"
-        >
+      
+      <!-- Content -->
+      <div class="relative z-20 flex flex-col items-center text-center max-w-3xl mt-15 space-y-6">
+        <!-- Announcement -->
+        <span class="text-sm text-white/80 border border-white/80 px-3 py-1 rounded-full">
           We just raised $20M in Series B.
           <a href="#" class="underline text-white">Learn more</a>
         </span>
 
+        <!-- Title -->
         <h2 class="text-6xl text-white font-bold bg-gradient-to-r">
           Modern analytics <br />for the modern world
         </h2>
+
+        <!-- Description -->
         <p class="text-[#ECECECA6] text-base md:text-lg leading-relaxed">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. <br />
           Suspendisse varius enim in eros elementum tristique.
         </p>
 
+        <!-- CTA Buttons -->
         <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
-          <a
-            href="#"
-            class="bg-white text-black px-6 py-3 rounded-full hover:bg-gray-200 transition"
-          >
-            Download the app
-          </a>
-          <a
-            href="#"
-            class="border border-white text-white px-6 py-3 rounded-full hover:bg-white hover:text-black transition"
-          >
-            Talk to an expert
-          </a>
+          <a href="#" class="bg-white text-black px-6 py-3 rounded-full hover:bg-gray-200 transition">Download the app</a>
+          <a href="#" class="border border-white text-white px-6 py-3 rounded-full hover:bg-white hover:text-black transition">Talk to an expert</a>
         </div>
 
-        <!-- Image dashboard -->
+        <!-- Dashboard Image -->
         <div class="flex w-full mt-8 relative">
-          <div
-            class="absolute inset-0 blur-2xl rounded-2xl bg-purple-500 opacity-10 scale-105 z-0"
-          ></div>
-          <img
-            src="src/img/dashboard.png"
-            alt="Dashboard Preview"
-            class="z-10 rounded-xl shadow-xl"
-          />
+          <div class="absolute inset-0 blur-2xl rounded-2xl bg-purple-500 opacity-10 scale-105 z-0"></div>
+          <img src="src/img/dashboard.png" alt="Dashboard Preview" class="z-10 rounded-xl shadow-xl" />
         </div>
       </div>
     </section>
 
-    <!-- Section Logos partenaires -->
+    <!--  Section Logos Partenaires -->
     <section class="bg-black py-16 px-4 text-center bg-primary">
       <p class="text-white/60 text-sm md:text-base mb-8">
         Trusted by teams at over 1,000 of the world’s leading organizations
       </p>
 
       <div class="flex flex-wrap justify-center items-center gap-8">
-        <img
-          src="src/img/Logo Wrapper.png"
-          alt="Dell"
-          class="w-auto inline-block"
-        />
-        <img
-          src="src/img/Logo Wrapper-1.png"
-          alt="Zendesk"
-          class="w-auto inline-block"
-        />
-        <img
-          src="src/img/Logo Wrapper-2.png"
-          alt="Rakuten"
-          class="w-auto inline-block"
-        />
-        <img
-          src="src/img/Logo Wrapper-3.png"
-          alt="NCR"
-          class="w-auto inline-block"
-        />
-        <img
-          src="src/img/Logo Wrapper-4.png"
-          alt="Lattice"
-          class="w-auto inline-block"
-        />
-        <img
-          src="src/img/Logo Wrapper-5.png"
-          alt="Lattice"
-          class="w-auto inline-block"
-        />
-        <img
-          src="src/img/Logo Wrapper-6.png"
-          alt="Lattice"
-          class="w-auto inline-block"
-        />
+        <img src="src/img/Logo Wrapper.png" alt="Dell" class="w-auto inline-block" />
+        <img src="src/img/Logo Wrapper-1.png" alt="Zendesk" class="w-auto inline-block" />
+        <img src="src/img/Logo Wrapper-2.png" alt="Rakuten" class="w-auto inline-block" />
+        <img src="src/img/Logo Wrapper-3.png" alt="NCR" class="w-auto inline-block" />
+        <img src="src/img/Logo Wrapper-4.png" alt="Lattice" class="w-auto inline-block" />
+        <img src="src/img/Logo Wrapper-5.png" alt="Lattice" class="w-auto inline-block" />
+        <img src="src/img/Logo Wrapper-6.png" alt="Lattice" class="w-auto inline-block" />
       </div>
     </section>
 
-    <!-- feature Logos partenaires -->
-    <section
-      class="bg-[#0F0B1D] min-h-screen px-4 py-16 flex flex-col items-center"
-    >
+    <!--  Section Features -->
+    <section class="bg-[#0F0B1D] min-h-screen px-6 py-20 flex flex-col items-center">
       <!-- Header -->
       <div class="text-center max-w-3xl mb-16">
-        <h1 class="text-4xl md:text-5xl font-semibold text-white mb-4">
-          Features that <br />
-          work for your <br />
-          future.
+        <h1 class="text-5xl md:text-[64px] font-semibold text-white leading-tight mb-6">
+          Features that <br />work for your <br />future.
         </h1>
-        <p class="text-gray-300 text-base md:text-lg">
-          Check out our amazing features and experience the <br />
-          power of Visualflow for yourself.
+        <p class="text-white/60 text-base md:text-lg leading-relaxed">
+          Check out our amazing features and experience the <br />power of Visualflow for yourself.
         </p>
       </div>
 
-      <!-- Top Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 w-full max-w-6xl">
-        <!-- Card 1 -->
-        <div class="relative">
-          <div
-            class="absolute inset-0 bg-purple-500 opacity-20 blur-2xl rounded-xl"
-          ></div>
-          <div class="relative bg-[#1A1430] rounded-xl p-6 shadow-lg">
-            <h2 class="text-xl font-semibold text-white mb-4">
-              Analytics Dashboard
-            </h2>
-            <p class="text-gray-300 text-sm mb-4">
-              Our Analytics Dashboard provides a clear and intuitive interface
-              <br />for you to easily analyze your data. From customizable
-              graphs to <br />
+      <!-- Feature Cards -->
+      <div class="flex flex-col gap-8">
+        
+        <!-- Top Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 w-full max-w-6xl">
+          
+          <!-- Card 1 -->
+          <div class="relative rounded-2xl p-6 bg-[#1A1430] shadow-[0_0_30px_5px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_5px_rgba(168,85,247,0.5)] transition duration-300">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="p-4 rounded-xl bg-gradient-to-br from-purple-500 to-blue-500 shadow-lg">
+                <img src="src/img/Digi.png" alt="Analytics Logo" class="w-6 h-6 object-contain" />
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Analytics Dashboard</h3>
+            <p class="text-gray-300 text-sm mb-4 leading-relaxed">
+              Our Analytics Dashboard provides a clear and intuitive interface <br />
+              for you to easily analyze your data. From customizable graphs to <br />
               real-time data updates, our dashboard offers everything you <br />
               need to gain valuable insights.
             </p>
-            <a href="#" class="text-purple-400 hover:underline text-sm"
-              >View dashboard</a
-            >
+            <a href="#" class="text-purple-400 hover:underline text-sm">View dashboard</a>
           </div>
-        </div>
 
-        <!-- Card 2 -->
-        <div class="relative">
-          <div
-            class="absolute inset-0 bg-purple-500 opacity-20 blur-2xl rounded-xl"
-          ></div>
-          <div class="relative bg-[#1A1430] rounded-xl p-6 shadow-lg">
-            <h2 class="text-xl font-semibold text-white mb-4">
-              Digital Credit Tokens
-            </h2>
-            <p class="text-gray-300 text-sm mb-4">
+          <!-- Card 2 -->
+          <div class="relative rounded-2xl p-6 bg-[#1A1430] shadow-[0_0_30px_5px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_5px_rgba(168,85,247,0.5)] transition duration-300">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="p-4 rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-600 shadow-lg">
+                <img src="src/img/Analytics.png" alt="Analytics Logo" class="w-6 h-6 object-contain" />
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Digital Credit Tokens</h3>
+            <p class="text-gray-300 text-sm mb-4 leading-relaxed">
               Reward your customers and incentivize engagement with our <br />
-              innovative digital credit tokens. Our tokens can be customized to
-              <br />
-              match your branding, and are a flexible and scalable way to drive
-              <br />
+              innovative digital credit tokens. Our tokens can be customized to <br />
+              match your branding, and are a flexible and scalable way to drive <br />
               customer loyalty and encourage repeat business.
             </p>
-            <a href="#" class="text-purple-400 hover:underline text-sm"
-              >View tokens</a
-            >
+            <a href="#" class="text-purple-400 hover:underline text-sm">View tokens</a>
           </div>
         </div>
-      </div>
 
-      <!-- Bottom Card -->
-      <div class="">
-        <div
-          class="absolute inset-0 bg-purple-500 opacity-20 blur-2xl rounded-xl"
-        ></div>
-        <div
-          class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 w-full max-w-6xl bg-[#1A1430] rounded-xl p-6 shadow-lg"
-        >
-          <div class="card">
-            <h2 class="text-xl font-semibold text-white mb-4">
-              Code collaboration
-            </h2>
-            <p class="text-gray-300 text-sm mb-4">
-              Our code collaboration tool is designed to help you and your team
-              work together efficiently. Share code, review changes, and
-              collaborate in real-time to build better software.
+        <!-- Bottom Card -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl bg-[#1A1430] rounded-2xl p-6 shadow-[0_0_30px_5px_rgba(168,85,247,0.2)] hover:shadow-[0_0_30px_5px_rgba(168,85,247,0.5)] transition duration-300">
+          
+          <!-- Text -->
+          <div>
+            <div class="flex items-start gap-4 mb-4">
+              <div class="p-4 rounded-xl bg-gradient-to-br from-pink-500 to-red-500 shadow-lg">
+                <img src="src/img/code.png" alt="Code Logo" class="w-6 h-6 object-contain" />
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Code Collaboration</h3>
+            <p class="text-gray-300 text-sm mb-4 leading-relaxed">
+              Our code collaboration tool is designed to help you and your team work together efficiently. Share code, review changes, and collaborate in real-time to build better software.
             </p>
-            <a
-              href="#"
-              class="text-purple-400 hover:underline text-sm mb-4 block"
-              >View code collaboration</a
-            >
+            <a href="#" class="text-purple-400 hover:underline text-sm">View code collaboration</a>
           </div>
 
-          <div class="card">
-            <img
-              src="src/img/DigitalToken.png"
-              alt="Code snippet"
-              class="rounded-lg w-full object-contain"
-            />
+          <!-- Image -->
+          <div class="rounded-xl overflow-hidden border-2 border-[rgba(168,85,247,0.5)] shadow-[0_0_30px_5px_rgba(0,0,0,0.05)]">
+            <img src="src/img/DigitalToken.png" alt="Code snippet" class="w-full object-contain" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Analytics Section -->
-    <section
-      class="bg-[#1A1430] text-white py-20 px-4 flex flex-col items-center text-center"
-    >
-      <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl font-semibold mb-6">
-          Our powerful analytics provides invaluable insights.
-        </h2>
-        <p class="text-gray-300 text-base md:text-lg mb-8">
-          Unlock the power of data with our cutting-edge analytics product. Get
-          instant insights with our user-friendly Analytics Dashboard and take
-          advantage of our innovative digital credit tools to engage your
-          customers and incentivize engagement.
-        </p>
-        <button
-          class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-6 rounded-full transition duration-300"
-        >
-          Download the app
-        </button>
+
+    <!--  Section Analytics Call-to-Action -->
+    <section class="min-h-[50vh] bg-primary text-white flex flex-col items-center justify-center p-10">
+      <div class="w-full max-w-6xl relative bg-[#1A1430] rounded-2xl p-6 shadow-[0_0_30px_5px_rgba(168,85,247,0.3)] transition hover:scale-[1.02] duration-300 hover:shadow-[0_0_30px_5px_rgba(168,85,247,0.5)]">
+        
+        <!-- Decorative bottom curve -->
+        <div class="absolute h-6 w-full -bottom-4 left-0 bg-[#1A1430] rounded-b-full z-10"></div>
+
+        <!-- Content -->
+        <div class="w-full flex justify-center">
+          <div class="text-center md:w-2/3">
+            <h1 class="text-5xl md:text-[64px] font-semibold leading-tight mb-6">
+              Our powerful analytics provides invaluable insights.
+            </h1>
+            <p class="text-gray-400 text-sm mb-10">
+              Unlock the power of data with our cutting-edge analytics product.
+              Get instant insights with our user-friendly Analytics Dashboard,
+              and take advantage of our innovative digital credit tokens to reward
+              your customers and incentivize engagement.
+            </p>
+            <a href="#" class="px-4 md:px-8 py-2 text-white font-bold text-lg rounded-full shadow-lg transition-transform transform bg-transparent border-2 border-white hover:scale-105 hover:border-purple-500 hover:shadow-purple-500/50 hover:shadow-2xl focus:outline-none duration-300">
+              Download the app
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer
-      class="text-white bg-primary flex flex-col items-center justify-center p-10 gap-6"
-    >
-      <div
-        class="flex-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 w-full max-w-6xl mb-3"
-      >
+    <!--  Footer -->
+    <footer class="bg-primary text-white flex flex-col items-center justify-center p-10 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 w-full max-w-6xl mb-3">
+        
         <!-- Contact -->
         <div>
-          <h3 class="text-xl font-bold text-light">Contact</h3>
-          <div class="space-y-0">
-            <p class="text-light/70 mt-2 text-sm">
-              Work inquires: work@vaultflow.com
-            </p>
-            <p class="text-light/70 mt-2 text-sm">
-              PR and speaking: press@vaultflow.com
-            </p>
-            <p class="text-light/70 mt-2 text-sm">
-              New business: newbusiness@vaultflow.com
-            </p>
-          </div>
+          <h3 class="text-xl font-bold mb-4">Contact</h3>
+          <p class="text-gray-400 text-sm mb-2">Work inquiries: work@vaultflow.com</p>
+          <p class="text-gray-400 text-sm mb-2">PR and speaking: press@vaultflow.com</p>
+          <p class="text-gray-400 text-sm">New business: newbusiness@vaultflow.com</p>
         </div>
 
         <!-- Address -->
         <div>
-          <h3 class="text-xl font-bold text-light">Address</h3>
-          <div class="space-y-0">
-            <p class="text-light/70 mt-2 text-sm">398 11th Street, Floor 2</p>
-            <p class="text-light/70 mt-2 text-sm">San Francisco, CA 94103</p>
-          </div>
+          <h3 class="text-xl font-bold mb-4">Address</h3>
+          <p class="text-gray-400 text-sm mb-2">398 11th Street, Floor 2</p>
+          <p class="text-gray-400 text-sm">San Francisco, CA 94103</p>
         </div>
-        <div></div>
 
-        <!-- Social -->
-        <div>
-          <h3 class="text-xl font-bold text-light">Social</h3>
-          <div class="space-y-0">
-            <p class="text-light/70 mt-2 text-sm">Twitter</p>
-            <p class="text-light/70 mt-2 text-sm">Instagram</p>
-            <p class="text-light/70 mt-2 text-sm">Tik Tok</p>
+        <!-- Careers + Social -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-xl font-bold mb-4">Careers</h3>
+            <p class="text-gray-400 text-sm">careers@vaultflow.com</p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-4">Social</h3>
+            <p class="text-gray-400 text-sm mb-2">Twitter</p>
+            <p class="text-gray-400 text-sm mb-2">Instagram</p>
+            <p class="text-gray-400 text-sm">Tik Tok</p>
           </div>
         </div>
-        <!-- Careers -->
-        <div>
-          <h3 class="text-xl font-bold text-light">Careers</h3>
-          <p class="text-light/70 mt-2 text-sm">Careers@vaultflow.com</p>
-        </div>
-        <div></div>
       </div>
 
-      <!-- Ligne du bas -->
-      <div
-        class="w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-2 text-[#939393]"
-      >
-        <!-- Texte  -->
-        <div class="hidden md:flex text-center text-sm">
-          © 2023 Vaultflow. All Rights Reserved.
-        </div>
-        <!-- Logo -->
-        <div class="text-lg font-bold">
-          <img
-            src="/src/img/Navbar_Brand.png"
-            alt="Vaultflow Logo"
-            class="h-8 w-auto"
-          />
-        </div>
-
-        <!-- Texte  -->
-        <div class="flex md:hidden text-center md:text-left text-sm">
-          © 2023 Vaultflow. All Rights Reserved.
-        </div>
+      <!-- Footer Bottom -->
+      <div class="w-full flex flex-col md:flex-row items-center justify-between gap-2 text-sm text-[#939393]">
+        <div class="hidden md:flex">© 2023 Vaultflow. All Rights Reserved.</div>
+        <img src="/src/img/Navbar_Brand.png" alt="Vaultflow Logo" class="h-8 w-auto" />
+        <div class="flex md:hidden text-center">© 2023 Vaultflow. All Rights Reserved.</div>
       </div>
     </footer>
 
