@@ -5,11 +5,124 @@
 @layer components {
   .container-page { @apply mx-auto w-full max-w-6xl px-6; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand; }
-  .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
-  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
-  .btn-ghost-dark { @apply btn border border-white/20 text-white hover:bg-white/10; }
+  .btn { @apply relative inline-flex items-center justify-center overflow-hidden rounded-full px-6 py-3 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2; }
+  .btn-primary { @apply btn bg-brand text-white; }
+  .btn-ghost-dark { @apply btn border border-white/20 text-white; }
   .check { @apply mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white; }
 }
 
+/* ------------------------------------------------------------------
+   Motion — one easing everywhere, calm durations
+------------------------------------------------------------------ */
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+section[id], footer[id] { scroll-margin-top: 80px; }
+
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Header: transparent on top, solid once scrolled ---------- */
+#site-header { transition: background-color 0.5s var(--ease), box-shadow 0.5s var(--ease), backdrop-filter 0.5s var(--ease); }
+#site-header nav { transition: padding 0.5s var(--ease); }
+#site-header.is-scrolled {
+  background-color: rgb(14 18 32 / 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06), 0 10px 30px -12px rgb(0 0 0 / 0.5);
+}
+#site-header.is-scrolled nav { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+
+/* ---------- Active nav link: sliding underline ---------- */
+.nav-link { position: relative; transition: color 0.3s var(--ease); }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: #6c5dd3;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.nav-link:hover::after { transform: scaleX(0.5); }
+.nav-link.is-active { color: #fff; }
+.nav-link.is-active::after { transform: scaleX(1); }
+.mobile-link.is-active { background: rgb(108 93 211 / 0.18); color: #fff; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
+.btn-primary:hover { background-color: #5a4bc2; box-shadow: 0 12px 28px -10px rgb(108 93 211 / 0.75); }
+.btn-ghost-dark:hover { border-color: rgb(255 255 255 / 0.6); background-color: rgb(255 255 255 / 0.06); }
+/* Soft light sweep across primary buttons */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease);
+  pointer-events: none;
+}
+.btn-primary:hover::after { transform: translateX(120%); }
+
+.carousel-btn { transition: transform 0.35s var(--ease), background-color 0.35s var(--ease), border-color 0.35s var(--ease), opacity 0.35s var(--ease); }
+.carousel-btn:not(:disabled):hover { transform: scale(1.08); }
+.carousel-btn:not(:disabled):active { transform: scale(0.95); }
+
+/* ---------- Cards that lift on hover ---------- */
+.lift { transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgb(14 18 32 / 0.35); }
+
+/* ---------- Dropdowns, mobile menu, tab panels: gentle entrance ---------- */
+@keyframes drop-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.dropdown-panel, #mobile-menu { animation: drop-in 0.35s var(--ease); }
+[role="tabpanel"] { animation: fade-up 0.5s var(--ease); }
+.price-swap { animation: fade-up 0.45s var(--ease); display: inline-block; }
+
+/* ---------- Scroll reveal (only when JS is running) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+.js [data-reveal="left"] { transform: translateX(-36px); }
+.js [data-reveal="right"] { transform: translateX(36px); }
+.js [data-reveal="zoom"] { transform: translateY(40px) scale(0.96); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* Bars grow from the bottom, one after the other */
+.js [data-bars] > span {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms + 250ms);
+}
+.js [data-bars].is-visible > span { transform: scaleY(1); }
+
+/* Line chart draws itself */
+.js .draw-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease) 0.3s; }
+.js .is-visible .draw-line { stroke-dashoffset: 0; }
+
+/* Donut turns into place */
+.js [data-donut] { transform: rotate(-90deg) scale(0.8); opacity: 0; transition: transform 1.2s var(--ease) 0.2s, opacity 0.8s var(--ease) 0.2s; }
+.js .is-visible [data-donut] { transform: none; opacity: 1; }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+  .js [data-reveal], .js [data-bars] > span, .js [data-donut] { opacity: 1; transform: none; }
+  .js .draw-line { stroke-dashoffset: 0; }
+}

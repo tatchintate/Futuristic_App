@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="tailwind.css" />
+    <script>document.documentElement.classList.add("js");</script>
   </head>
 
   <body class="bg-white font-sans text-slate-900 antialiased">
@@ -25,7 +26,7 @@
       <div class="pointer-events-none absolute -left-40 top-24 h-96 w-96 rounded-full bg-brand/25 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -right-40 top-40 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden="true"></div>
 
-      <header class="relative z-30">
+      <header id="site-header" class="fixed inset-x-0 top-0 z-50">
         <nav class="container-page flex items-center justify-between py-6" aria-label="Main">
           <a href="#" class="flex items-center gap-2 font-display text-lg font-bold" aria-label="Spend.In, back to top">
             <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-brand text-sm" aria-hidden="true">$</span>
@@ -35,25 +36,25 @@
           <!-- Desktop links -->
           <ul class="hidden items-center gap-9 text-sm text-white/80 lg:flex">
             <li class="relative">
-              <button type="button" class="flex items-center gap-1 hover:text-white" data-dropdown="menu-products" aria-expanded="false" aria-controls="menu-products">
+              <button type="button" class="nav-link flex items-center gap-1 hover:text-white" data-nav="products" data-dropdown="menu-products" aria-expanded="false" aria-controls="menu-products">
                 Products
                 <svg class="h-3 w-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 4l4 4 4-4z" /></svg>
               </button>
-              <ul id="menu-products" class="absolute left-0 top-full mt-3 hidden w-52 rounded-xl bg-white p-2 text-slate-700 shadow-xl">
+              <ul id="menu-products" class="dropdown-panel absolute left-0 top-full mt-3 hidden w-52 rounded-xl bg-white p-2 text-slate-700 shadow-xl">
                 <li><a href="#benefits" class="block rounded-lg px-3 py-2 hover:bg-mist">Digital Invoice</a></li>
                 <li><a href="#productivity" class="block rounded-lg px-3 py-2 hover:bg-mist">Insights</a></li>
                 <li><a href="#features" class="block rounded-lg px-3 py-2 hover:bg-mist">Multi-card Payments</a></li>
               </ul>
             </li>
-            <li><a href="#benefits" class="hover:text-white">Benefit</a></li>
-            <li><a href="#how-it-works" class="hover:text-white">How it Works</a></li>
-            <li><a href="#pricing" class="hover:text-white">Pricing</a></li>
+            <li><a href="#benefits" class="nav-link hover:text-white" data-nav="benefits">Benefit</a></li>
+            <li><a href="#how-it-works" class="nav-link hover:text-white" data-nav="how-it-works">How it Works</a></li>
+            <li><a href="#pricing" class="nav-link hover:text-white" data-nav="pricing">Pricing</a></li>
             <li class="relative">
-              <button type="button" class="flex items-center gap-1 hover:text-white" data-dropdown="menu-company" aria-expanded="false" aria-controls="menu-company">
+              <button type="button" class="nav-link flex items-center gap-1 hover:text-white" data-nav="company" data-dropdown="menu-company" aria-expanded="false" aria-controls="menu-company">
                 Company
                 <svg class="h-3 w-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 4l4 4 4-4z" /></svg>
               </button>
-              <ul id="menu-company" class="absolute left-0 top-full mt-3 hidden w-48 rounded-xl bg-white p-2 text-slate-700 shadow-xl">
+              <ul id="menu-company" class="dropdown-panel absolute left-0 top-full mt-3 hidden w-48 rounded-xl bg-white p-2 text-slate-700 shadow-xl">
                 <li><a href="#testimonials" class="block rounded-lg px-3 py-2 hover:bg-mist">Testimonials</a></li>
                 <li><a href="#footer" class="block rounded-lg px-3 py-2 hover:bg-mist">About Us</a></li>
                 <li><a href="#footer" class="block rounded-lg px-3 py-2 hover:bg-mist">Contact Us</a></li>
@@ -62,7 +63,7 @@
           </ul>
 
           <div class="hidden items-center gap-6 lg:flex">
-            <a href="#pricing" class="text-sm text-white/80 hover:text-white">Login</a>
+            <a href="#pricing" class="nav-link text-sm text-white/80 hover:text-white">Login</a>
             <a href="#download" class="btn-primary">Get Demo</a>
           </div>
 
@@ -77,10 +78,10 @@
         <!-- Mobile menu -->
         <div id="mobile-menu" class="container-page hidden pb-6 lg:hidden">
           <ul class="space-y-1 rounded-2xl bg-ink-soft p-4 text-white/90">
-            <li><a href="#benefits" class="block rounded-lg px-3 py-2 hover:bg-white/5">Benefit</a></li>
-            <li><a href="#how-it-works" class="block rounded-lg px-3 py-2 hover:bg-white/5">How it Works</a></li>
-            <li><a href="#pricing" class="block rounded-lg px-3 py-2 hover:bg-white/5">Pricing</a></li>
-            <li><a href="#testimonials" class="block rounded-lg px-3 py-2 hover:bg-white/5">Testimonials</a></li>
+            <li><a href="#benefits" class="mobile-link block rounded-lg px-3 py-2 transition-colors hover:bg-white/5" data-nav="benefits">Benefit</a></li>
+            <li><a href="#how-it-works" class="mobile-link block rounded-lg px-3 py-2 transition-colors hover:bg-white/5" data-nav="how-it-works">How it Works</a></li>
+            <li><a href="#pricing" class="mobile-link block rounded-lg px-3 py-2 transition-colors hover:bg-white/5" data-nav="pricing">Pricing</a></li>
+            <li><a href="#testimonials" class="mobile-link block rounded-lg px-3 py-2 transition-colors hover:bg-white/5" data-nav="testimonials">Testimonials</a></li>
             <li class="flex gap-3 pt-3">
               <a href="#pricing" class="btn-ghost-dark flex-1">Login</a>
               <a href="#download" class="btn-primary flex-1">Get Demo</a>
@@ -90,21 +91,21 @@
       </header>
 
       <!-- Hero -->
-      <section class="relative z-10 pt-12 text-center md:pt-16">
+      <section class="relative z-10 pt-32 text-center md:pt-40">
         <div class="container-page">
-          <h1 class="mx-auto max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
+          <h1 data-reveal class="mx-auto max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">
             All your business expenses in one place.
           </h1>
-          <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/70">
+          <p data-reveal style="--delay:120ms" class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/70">
             Your one-stop finance empower platform. Manage all your business expenses with our supafast app.
           </p>
-          <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <div data-reveal style="--delay:240ms" class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <a href="#download" class="btn-primary">Get a Free Demo</a>
             <a href="#pricing" class="btn-ghost-dark">See Pricing</a>
           </div>
 
           <!-- Dashboard mockup -->
-          <div class="mx-auto mt-14 max-w-5xl overflow-hidden rounded-t-2xl bg-white text-left text-slate-900 shadow-2xl shadow-brand/20 md:mt-16" role="img" aria-label="Spend.In dashboard showing monthly spending statistics and a balance of $120,435.00">
+          <div data-reveal="zoom" style="--delay:380ms" class="mx-auto mt-14 max-w-5xl overflow-hidden rounded-t-2xl bg-white text-left text-slate-900 shadow-2xl shadow-brand/20 md:mt-16" role="img" aria-label="Spend.In dashboard showing monthly spending statistics and a balance of $120,435.00">
             <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-4 md:px-6">
               <span class="flex items-center gap-2 font-display font-bold">
                 <span class="flex h-6 w-6 items-center justify-center rounded-md bg-brand text-xs text-white">$</span>
@@ -134,7 +135,7 @@
                   <span>Spending Statistics</span>
                   <span>2026 ▾</span>
                 </div>
-                <div class="flex h-28 items-end justify-between gap-1.5 sm:h-32 sm:gap-2">
+                <div data-bars class="flex h-28 items-end justify-between gap-1.5 sm:h-32 sm:gap-2">
                   <span class="h-[40%] flex-1 rounded-t bg-brand"></span>
                   <span class="h-[58%] flex-1 rounded-t bg-brand"></span>
                   <span class="h-[30%] flex-1 rounded-t bg-brand"></span>
@@ -156,7 +157,7 @@
               <!-- Balance -->
               <div class="border-t border-slate-100 p-4 md:border-l md:border-t-0 md:p-5">
                 <p class="text-xs text-slate-500">Your balance</p>
-                <p class="mt-1 font-display text-xl font-bold">$120,435.00</p>
+                <p class="mt-1 font-display text-xl font-bold"><span data-count="120435" data-decimals="2">$120,435.00</span></p>
                 <p class="mt-1 text-[10px] text-slate-400">From Jan 01, 2026 to Jan 31, 2026</p>
                 <div class="mt-4 grid grid-cols-2 gap-2 md:grid-cols-1">
                   <span class="rounded-full bg-brand py-2 text-center text-xs font-semibold text-white">Top Up</span>
@@ -174,19 +175,19 @@
       <section id="benefits" class="py-20 md:py-24">
         <div class="container-page">
           <div class="grid gap-6 md:grid-cols-2 md:items-end">
-            <div>
+            <div data-reveal>
               <p class="eyebrow">Why use Spend.In</p>
               <h2 class="mt-3 font-display text-3xl font-bold leading-tight md:text-4xl">Easy, Simple, <br class="hidden md:inline" />Affordable</h2>
             </div>
-            <p class="leading-relaxed text-slate-500 md:max-w-sm md:justify-self-end">
+            <p data-reveal style="--delay:120ms" class="leading-relaxed text-slate-500 md:max-w-sm md:justify-self-end">
               Our platform helps your business in managing expenses. These are some of the reasons why you should use our platform in managing business finances.
             </p>
           </div>
 
           <div class="mt-14 grid gap-8 md:grid-cols-3">
             <!-- Invoice -->
-            <article>
-              <div class="relative flex h-40 items-center justify-center rounded-2xl bg-mist" aria-hidden="true">
+            <article data-reveal style="--delay:0ms" class="group">
+              <div class="lift relative flex h-40 items-center justify-center rounded-2xl bg-mist" aria-hidden="true">
                 <span class="absolute right-6 top-3 flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-semibold shadow">
                   <span class="check"><svg class="h-2.5 w-2.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3 3 7-7" /></svg></span>
                   Verified
@@ -203,8 +204,8 @@
             </article>
 
             <!-- History -->
-            <article>
-              <div class="flex h-40 items-center justify-center rounded-2xl bg-mist" aria-hidden="true">
+            <article data-reveal style="--delay:120ms" class="group">
+              <div class="lift flex h-40 items-center justify-center rounded-2xl bg-mist" aria-hidden="true">
                 <div class="w-48 rounded-lg bg-white p-3 text-[10px] shadow-md">
                   <p class="flex justify-between border-b border-slate-100 pb-2 text-slate-400"><span>Amount ▾</span><span>Status ▾</span></p>
                   <p class="flex justify-between border-b border-slate-100 py-1.5"><span>$2,000.00</span><span class="flex items-center gap-1"><i class="h-1.5 w-1.5 rounded-full bg-emerald-500"></i>Completed</span></p>
@@ -217,8 +218,8 @@
             </article>
 
             <!-- Multi-card -->
-            <article>
-              <div class="flex h-40 items-center justify-center rounded-2xl bg-mist" aria-hidden="true">
+            <article data-reveal style="--delay:240ms" class="group">
+              <div class="lift flex h-40 items-center justify-center rounded-2xl bg-mist" aria-hidden="true">
                 <div class="relative h-20 w-32">
                   <div class="absolute left-6 top-2 h-20 w-32 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-900"></div>
                   <div class="absolute -top-1 left-0 h-20 w-32 rounded-xl bg-gradient-to-br from-brand to-indigo-500 p-3 text-[9px] text-white shadow-lg">
@@ -237,28 +238,28 @@
       <!-- ============ HOW IT WORKS (dark) ============ -->
       <section id="how-it-works" class="bg-ink py-20 text-white md:py-24">
         <div class="container-page">
-          <div class="mx-auto max-w-xl text-center">
+          <div data-reveal class="mx-auto max-w-xl text-center">
             <p class="eyebrow">How it works</p>
             <h2 class="mt-3 font-display text-3xl font-bold md:text-4xl">Few Easy Steps and Done</h2>
             <p class="mt-4 leading-relaxed text-white/60">In just few easy step, you are all set to manage your business finances. Manage all expenses with Spend.In all in one place.</p>
           </div>
 
           <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-            <li class="relative rounded-2xl bg-white p-4 text-center text-slate-900">
+            <li data-reveal style="--delay:0ms" class="lift relative rounded-2xl bg-white p-4 text-center text-slate-900">
               <span class="absolute -top-4 left-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">1</span>
               <div class="flex h-28 items-center justify-center rounded-xl bg-mist text-slate-300" aria-hidden="true">
                 <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
               </div>
               <p class="mt-4 text-sm font-semibold">Register your Spend.In account.</p>
             </li>
-            <li class="relative rounded-2xl bg-white p-4 text-center text-slate-900">
+            <li data-reveal style="--delay:140ms" class="lift relative rounded-2xl bg-white p-4 text-center text-slate-900">
               <span class="absolute -top-4 left-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">2</span>
               <div class="flex h-28 items-center justify-center rounded-xl bg-mist text-slate-300" aria-hidden="true">
                 <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></svg>
               </div>
               <p class="mt-4 text-sm font-semibold">Fill in the list of your business expenses.</p>
             </li>
-            <li class="relative rounded-2xl bg-white p-4 text-center text-slate-900">
+            <li data-reveal style="--delay:280ms" class="lift relative rounded-2xl bg-white p-4 text-center text-slate-900">
               <span class="absolute -top-4 left-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">3</span>
               <div class="flex h-28 items-center justify-center rounded-xl bg-mist text-slate-300" aria-hidden="true">
                 <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.5 2.5L16 9.5" /></svg>
@@ -267,19 +268,19 @@
             </li>
           </ol>
 
-          <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <div data-reveal class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <a href="#download" class="btn-primary">Get a Free Demo</a>
             <a href="#pricing" class="btn-ghost-dark">See Pricing</a>
           </div>
 
           <!-- Steps detail -->
           <div class="mt-24 grid items-center gap-12 md:grid-cols-2">
-            <div class="rounded-2xl bg-white p-4 shadow-2xl" role="img" aria-label="Three confirmation messages: account registered, expenses saved, done">
+            <div data-reveal="left" class="rounded-2xl bg-white p-4 shadow-2xl" role="img" aria-label="Three confirmation messages: account registered, expenses saved, done">
               <p class="flex items-center gap-3 rounded-lg bg-white p-3 text-xs font-medium text-slate-800 shadow"><span class="check"><svg class="h-2.5 w-2.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3 3 7-7" /></svg></span>Yeay! Your account has been registered.</p>
               <p class="mt-3 flex items-center gap-3 rounded-lg bg-white p-3 text-xs font-medium text-slate-800 shadow"><span class="check"><svg class="h-2.5 w-2.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3 3 7-7" /></svg></span>Your expenses have been saved.</p>
               <p class="mt-3 flex items-center gap-3 rounded-lg bg-white p-3 text-xs font-medium text-slate-800 shadow"><span class="check"><svg class="h-2.5 w-2.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3 3 7-7" /></svg></span>Done, let's continue the work.</p>
             </div>
-            <div>
+            <div data-reveal="right" style="--delay:120ms">
               <p class="eyebrow">How it works</p>
               <h3 class="mt-3 font-display text-3xl font-bold">Few Easy Steps and Done</h3>
               <p class="mt-4 leading-relaxed text-white/60">In just few easy step, you are all set to manage your business finances. Manage all expenses with Spend.In all in one place.</p>
@@ -296,11 +297,13 @@
       <!-- ============ PRODUCTIVITY (white) ============ -->
       <section id="productivity" class="py-20 md:py-24">
         <div class="container-page">
+          <div data-reveal>
           <p class="eyebrow">Increase productivity</p>
           <h2 class="mt-3 max-w-lg font-display text-3xl font-bold leading-tight md:text-4xl">Reduce Time in Doing Manual Work Managing Expenses</h2>
+          </div>
 
           <div class="mt-10 grid items-start gap-12 md:grid-cols-2">
-            <div>
+            <div data-reveal style="--delay:100ms">
               <div class="inline-flex rounded-full bg-mist p-1 text-xs font-medium" role="tablist" aria-label="Compare">
                 <button type="button" role="tab" id="tab-with" aria-controls="panel-with" aria-selected="true" class="tab rounded-full px-4 py-2 transition">With Spend.In</button>
                 <button type="button" role="tab" id="tab-without" aria-controls="panel-without" aria-selected="false" tabindex="-1" class="tab rounded-full px-4 py-2 transition">Without Spend.In</button>
@@ -325,16 +328,16 @@
               </div>
             </div>
 
-            <div class="rounded-2xl bg-mist p-6" role="img" aria-label="Balance statistics: $85,211.00, up 65.1%">
+            <div data-reveal="right" style="--delay:200ms" class="lift rounded-2xl bg-mist p-6" role="img" aria-label="Balance statistics: $85,211.00, up 65.1%">
               <div class="flex items-start justify-between">
                 <div>
                   <p class="text-xs text-slate-500">Balance Statistics</p>
-                  <p class="mt-1 flex items-baseline gap-3 font-display text-2xl font-bold">$85,211.00 <span class="font-sans text-xs font-semibold text-emerald-600">↗ 65.1%</span></p>
+                  <p class="mt-1 flex items-baseline gap-3 font-display text-2xl font-bold"><span data-count="85211" data-decimals="2">$85,211.00</span> <span class="font-sans text-xs font-semibold text-emerald-600">↗ 65.1%</span></p>
                 </div>
                 <span class="text-slate-500" aria-hidden="true">•••</span>
               </div>
               <svg class="mt-6 h-28 w-full" viewBox="0 0 300 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                <polyline points="10,85 30,82 50,86 70,75 90,78 110,64 130,70 150,57 170,61 190,50 210,54 230,42 250,46" stroke="#16A34A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <polyline class="draw-line" pathLength="1" points="10,85 30,82 50,86 70,75 90,78 110,64 130,70 150,57 170,61 190,50 210,54 230,42 250,46" stroke="#16A34A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
               </svg>
             </div>
           </div>
@@ -344,7 +347,7 @@
       <!-- ============ FEATURES (mist) ============ -->
       <section id="features" class="bg-mist py-20 md:py-24">
         <div class="container-page">
-          <div class="mx-auto max-w-xl text-center">
+          <div data-reveal class="mx-auto max-w-xl text-center">
             <p class="eyebrow">Why use Spend.In</p>
             <h2 class="mt-3 font-display text-3xl font-bold md:text-4xl">Easy, Simple, Affordable</h2>
             <p class="mt-4 leading-relaxed text-slate-500">Our platform helps your business in managing expenses. These are some of the reasons why you should use our platform in managing business finances.</p>
@@ -352,7 +355,7 @@
 
           <div class="mt-14 grid items-center gap-12 md:grid-cols-2">
             <ul class="space-y-8">
-              <li class="flex gap-4">
+              <li data-reveal style="--delay:0ms" class="flex gap-4">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white" aria-hidden="true">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18" /></svg>
                 </span>
@@ -361,7 +364,7 @@
                   <p class="mt-1 text-sm leading-relaxed text-slate-500">Automatic payments help you to arrange payments on a certain date without doing it manually again.</p>
                 </div>
               </li>
-              <li class="flex gap-4">
+              <li data-reveal style="--delay:120ms" class="flex gap-4">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white" aria-hidden="true">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></svg>
                 </span>
@@ -370,7 +373,7 @@
                   <p class="mt-1 text-sm leading-relaxed text-slate-500">Clear payment history helps you to track your business expenses on specific dates.</p>
                 </div>
               </li>
-              <li class="flex gap-4">
+              <li data-reveal style="--delay:240ms" class="flex gap-4">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white" aria-hidden="true">
                   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="8" width="15" height="10" rx="2" /><path d="M7 8V6a2 2 0 012-2h11a2 2 0 012 2v8a2 2 0 01-2 2h-3" /></svg>
                 </span>
@@ -381,7 +384,7 @@
               </li>
             </ul>
 
-            <div class="space-y-8" role="img" aria-label="Verified transaction history with two payments of $2,000 on Jan 04 and Jan 06, 2026">
+            <div data-reveal="right" style="--delay:150ms" class="space-y-8" role="img" aria-label="Verified transaction history with two payments of $2,000 on Jan 04 and Jan 06, 2026">
               <div class="rounded-xl bg-white p-4 shadow-lg">
                 <p class="text-xs font-semibold">Transaction History</p>
                 <span class="mt-3 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-semibold shadow">✓ Verified</span>
@@ -399,14 +402,14 @@
       <!-- ============ TESTIMONIALS (dark) ============ -->
       <section id="testimonials" class="bg-ink py-20 text-white md:py-24">
         <div class="container-page">
-          <div class="mx-auto max-w-xl text-center">
+          <div data-reveal class="mx-auto max-w-xl text-center">
             <p class="eyebrow">What they say</p>
             <h2 class="mt-3 font-display text-3xl font-bold md:text-4xl">Our User Kind Words</h2>
             <p class="mt-4 leading-relaxed text-white/60">Here are some testimonials from our users after using Spend.In to manage their business expenses.</p>
           </div>
 
           <div id="carousel" class="no-scrollbar mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto">
-            <figure class="flex w-full shrink-0 snap-start flex-col rounded-2xl border border-ink-line bg-ink-soft p-6 md:w-[calc((100%-3rem)/3)]">
+            <figure data-reveal style="--delay:0ms" class="lift flex w-full shrink-0 snap-start flex-col rounded-2xl border border-ink-line bg-ink-soft p-6 md:w-[calc((100%-3rem)/3)]">
               <h3 class="font-display font-semibold">It's just incredible!</h3>
               <blockquote class="mt-3 flex-1 text-sm leading-relaxed text-white/60">It's just 1 month since I started using Spend.In to manage my business expenses, but the result is very satisfying! My business finances are now neater than before, thanks to Spend.In!</blockquote>
               <figcaption class="mt-6 flex items-center gap-3">
@@ -414,7 +417,7 @@
                 <span><span class="block text-sm font-semibold">Jimmy Bartney</span><span class="block text-xs text-white/50">Product Manager at Picko Lab</span></span>
               </figcaption>
             </figure>
-            <figure class="flex w-full shrink-0 snap-start flex-col rounded-2xl border border-ink-line bg-ink-soft p-6 md:w-[calc((100%-3rem)/3)]">
+            <figure data-reveal style="--delay:120ms" class="lift flex w-full shrink-0 snap-start flex-col rounded-2xl border border-ink-line bg-ink-soft p-6 md:w-[calc((100%-3rem)/3)]">
               <h3 class="font-display font-semibold">Satisfied User Here!</h3>
               <blockquote class="mt-3 flex-1 text-sm leading-relaxed text-white/60">Never thought that with Spend.In managing my business expenses would be so easy! Been using this platform for 3 months and still counting!</blockquote>
               <figcaption class="mt-6 flex items-center gap-3">
@@ -422,7 +425,7 @@
                 <span><span class="block text-sm font-semibold">Natasha Romanoff</span><span class="block text-xs text-white/50">Dark Market</span></span>
               </figcaption>
             </figure>
-            <figure class="flex w-full shrink-0 snap-start flex-col rounded-2xl border border-ink-line bg-ink-soft p-6 md:w-[calc((100%-3rem)/3)]">
+            <figure data-reveal style="--delay:240ms" class="lift flex w-full shrink-0 snap-start flex-col rounded-2xl border border-ink-line bg-ink-soft p-6 md:w-[calc((100%-3rem)/3)]">
               <h3 class="font-display font-semibold">No doubt, Spend.In is the best!</h3>
               <blockquote class="mt-3 flex-1 text-sm leading-relaxed text-white/60">"The best"! That's what I want to say about this platform. I didn't know there was a platform to help you manage your business expenses like this! Highly recommended if you have a big business!</blockquote>
               <figcaption class="mt-6 flex items-center gap-3">
@@ -442,13 +445,13 @@
       <!-- ============ PRICING (white) ============ -->
       <section id="pricing" class="py-20 md:py-24">
         <div class="container-page">
-          <div class="text-center">
+          <div data-reveal class="text-center">
             <h2 class="font-display text-3xl font-bold md:text-4xl">Ready to Get Started?</h2>
             <p class="mt-3 text-slate-500">Choose a plan that suits your business needs</p>
             <div class="mt-8 flex items-center justify-center gap-3 text-sm font-medium">
               <span id="label-monthly">Monthly</span>
               <button type="button" id="billing-toggle" role="switch" aria-checked="false" aria-label="Bill yearly" class="relative h-6 w-11 rounded-full bg-brand transition">
-                <span class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform" id="billing-knob"></span>
+                <span class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-500 ease-out" id="billing-knob"></span>
               </button>
               <span id="label-yearly">Yearly</span>
             </div>
@@ -457,7 +460,7 @@
 
           <div class="mt-12 grid gap-6 md:grid-cols-3">
             <!-- Free -->
-            <article class="flex flex-col rounded-2xl bg-mist p-6">
+            <article data-reveal style="--delay:0ms" class="lift flex flex-col rounded-2xl bg-mist p-6">
               <h3 class="flex items-center gap-2 font-display text-lg font-semibold"><span aria-hidden="true">💧</span>Free</h3>
               <p class="mt-1 text-sm text-slate-500">Perfect plan to get started</p>
               <p class="mt-5 flex items-baseline gap-1"><span class="font-display text-4xl font-bold">$<span data-monthly="0" data-yearly="0">0</span></span><span class="period text-sm text-slate-500">/month</span></p>
@@ -474,7 +477,7 @@
             </article>
 
             <!-- Pro -->
-            <article class="flex flex-col rounded-2xl bg-ink p-6 text-white">
+            <article data-reveal style="--delay:120ms" class="lift flex flex-col rounded-2xl bg-ink p-6 text-white">
               <div class="flex items-center justify-between">
                 <h3 class="flex items-center gap-2 font-display text-lg font-semibold"><span aria-hidden="true">⚡</span>Pro</h3>
                 <span class="rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-ink">Popular</span>
@@ -494,7 +497,7 @@
             </article>
 
             <!-- Ultimate -->
-            <article class="flex flex-col rounded-2xl bg-mist p-6">
+            <article data-reveal style="--delay:240ms" class="lift flex flex-col rounded-2xl bg-mist p-6">
               <h3 class="flex items-center gap-2 font-display text-lg font-semibold"><span aria-hidden="true">⚡</span>Ultimate</h3>
               <p class="mt-1 text-sm text-slate-500">Best suited for great companies!</p>
               <p class="mt-5 flex items-baseline gap-1"><span class="font-display text-4xl font-bold">$<span data-monthly="33" data-yearly="139">33</span></span><span class="period text-sm text-slate-500">/month</span></p>
@@ -516,23 +519,23 @@
       <!-- ============ DOWNLOAD CTA (dark) ============ -->
       <section id="download" class="bg-ink py-20 text-white">
         <div class="container-page grid items-center gap-12 md:grid-cols-2">
-          <div>
+          <div data-reveal="left">
             <p class="eyebrow">Download now!</p>
             <h2 class="mt-3 font-display text-3xl font-bold leading-tight md:text-4xl">Start Tracking Your Business Expenses Today</h2>
             <p class="mt-4 max-w-md leading-relaxed text-white/60">Are you ready to make your business more organized? Download Spend.In now!</p>
             <a href="mailto:demo@spend.in?subject=Free%20demo%20request" class="btn-primary mt-8">Get a Free Demo</a>
           </div>
 
-          <div class="rounded-2xl bg-white p-5 text-slate-900 shadow-2xl shadow-black/40" role="img" aria-label="Spending statistics: $19,760 overall, including $8,000 for employee salaries">
+          <div data-reveal="right" style="--delay:150ms" class="rounded-2xl bg-white p-5 text-slate-900 shadow-2xl shadow-black/40" role="img" aria-label="Spending statistics: $19,760 overall, including $8,000 for employee salaries">
             <p class="font-display text-sm font-semibold">Spending Statistics</p>
             <div class="mt-4 flex items-end gap-5">
-              <div class="relative h-24 w-24 shrink-0 rounded-full bg-[conic-gradient(#6C5DD3_0_65%,#F472B6_65%_85%,#F59E0B_85%_100%)]">
+              <div data-donut class="relative h-24 w-24 shrink-0 rounded-full bg-[conic-gradient(#6C5DD3_0_65%,#F472B6_65%_85%,#F59E0B_85%_100%)]">
                 <div class="absolute inset-4 flex flex-col items-center justify-center rounded-full bg-white">
                   <span class="text-[9px] text-slate-500">Overall</span>
-                  <span class="text-xs font-bold">$19,760</span>
+                  <span class="text-xs font-bold" data-count="19760">$19,760</span>
                 </div>
               </div>
-              <div class="flex h-16 flex-1 items-end gap-2">
+              <div data-bars class="flex h-16 flex-1 items-end gap-2">
                 <span class="h-[45%] flex-1 rounded-t bg-brand"></span>
                 <span class="h-[65%] flex-1 rounded-t bg-brand"></span>
                 <span class="h-[35%] flex-1 rounded-t bg-brand"></span>
@@ -550,7 +553,7 @@
     <!-- ============ FOOTER ============ -->
     <footer id="footer" class="py-16">
       <div class="container-page">
-        <div class="grid gap-12 lg:grid-cols-[1fr_auto]">
+        <div data-reveal class="grid gap-12 lg:grid-cols-[1fr_auto]">
           <div>
             <a href="#" class="flex items-center gap-2 font-display text-lg font-bold">
               <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-brand text-sm text-white" aria-hidden="true">$</span>

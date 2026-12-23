@@ -105,15 +105,109 @@ if (billing) {
     const yearly = billing.getAttribute('aria-checked') !== 'true';
     billing.setAttribute('aria-checked', String(yearly));
     knob.classList.toggle('translate-x-5', yearly);
-    document.querySelectorAll('[data-monthly]').forEach((el) => {
-      el.textContent = yearly ? el.dataset.yearly : el.dataset.monthly;
-    });
-    document.querySelectorAll('.period').forEach((el) => {
-      el.textContent = yearly ? '/year' : '/month';
-    });
+    const swap = (el, text) => {
+      el.textContent = text;
+      el.classList.remove('price-swap');
+      void el.offsetWidth; // restart the animation
+      el.classList.add('price-swap');
+    };
+    document.querySelectorAll('[data-monthly]').forEach((el) => swap(el, yearly ? el.dataset.yearly : el.dataset.monthly));
+    document.querySelectorAll('.period').forEach((el) => swap(el, yearly ? '/year' : '/month'));
   });
 }
 
 // ---------- Footer year ----------
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+
+// ---------- Header: solid background once the page is scrolled ----------
+const header = document.getElementById('site-header');
+const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 12);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ---------- Count-up numbers ----------
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  const decimals = Number(el.dataset.decimals || 0);
+  const format = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  if (reduceMotion) return (el.textContent = format(target));
+  const duration = 1600;
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 4); // easeOutQuart: fast start, calm landing
+    el.textContent = format(target * eased);
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// ---------- Scroll reveal ----------
+document.querySelectorAll('[data-bars]').forEach((bars) =>
+  [...bars.children].forEach((bar, i) => bar.style.setProperty('--i', i))
+);
+
+const revealTargets = document.querySelectorAll('[data-reveal], [data-bars], [data-count]');
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('is-visible');
+        if (el.dataset.count) setTimeout(() => countUp(el), 300);
+        revealObserver.unobserve(el); // animate once, then leave it alone
+      });
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+  );
+  revealTargets.forEach((el) => revealObserver.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add('is-visible'));
+}
+
+// ---------- Active link in the navbar ----------
+// Which nav item each section belongs to
+const sectionToNav = {
+  benefits: 'benefits',
+  'how-it-works': 'how-it-works',
+  productivity: 'products',
+  features: 'products',
+  testimonials: 'company',
+  pricing: 'pricing',
+  footer: 'company',
+};
+const navItems = document.querySelectorAll('[data-nav]');
+
+function setActive(key) {
+  navItems.forEach((item) => {
+    const active = item.dataset.nav === key;
+    item.classList.toggle('is-active', active);
+    if (item.tagName === 'A') {
+      if (active) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    }
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const spyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(sectionToNav[entry.target.id] || null);
+      });
+    },
+    // A section counts as "current" when it crosses the middle of the screen
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
+  Object.keys(sectionToNav).forEach((id) => {
+    const section = document.getElementById(id);
+    if (section) spyObserver.observe(section);
+  });
+  // Back at the top (hero): nothing is active
+  window.addEventListener('scroll', () => window.scrollY < 200 && setActive(null), { passive: true });
+}
