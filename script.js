@@ -1,7 +1,119 @@
-// script.js
+// ---------- Mobile menu ----------
 const toggle = document.getElementById('menu-toggle');
 const menu = document.getElementById('mobile-menu');
 
-toggle.addEventListener('click', () => {
-  menu.classList.toggle('hidden');
+function setMenu(open) {
+  menu.classList.toggle('hidden', !open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
+if (toggle && menu) {
+  toggle.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+}
+
+// ---------- Desktop dropdowns (Products, Company) ----------
+const dropdownButtons = document.querySelectorAll('[data-dropdown]');
+
+function closeDropdowns(except) {
+  dropdownButtons.forEach((btn) => {
+    if (btn === except) return;
+    btn.setAttribute('aria-expanded', 'false');
+    document.getElementById(btn.dataset.dropdown).classList.add('hidden');
+  });
+}
+
+dropdownButtons.forEach((btn) => {
+  const panel = document.getElementById(btn.dataset.dropdown);
+  btn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const open = panel.classList.contains('hidden');
+    closeDropdowns(btn);
+    panel.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  panel.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeDropdowns()));
 });
+
+document.addEventListener('click', () => closeDropdowns());
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeDropdowns();
+});
+
+// ---------- "With / Without Spend.In" tabs ----------
+const tabs = document.querySelectorAll('[role="tab"]');
+
+function selectTab(tab) {
+  tabs.forEach((t) => {
+    const selected = t === tab;
+    t.setAttribute('aria-selected', String(selected));
+    t.tabIndex = selected ? 0 : -1;
+    t.classList.toggle('bg-brand', selected);
+    t.classList.toggle('text-white', selected);
+    t.classList.toggle('text-slate-500', !selected);
+    document.getElementById(t.getAttribute('aria-controls')).classList.toggle('hidden', !selected);
+  });
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(next);
+    next.focus();
+  });
+});
+if (tabs.length) selectTab(tabs[0]);
+
+// ---------- Testimonials carousel ----------
+const track = document.getElementById('carousel');
+const prev = document.getElementById('carousel-prev');
+const next = document.getElementById('carousel-next');
+
+function updateCarouselButtons() {
+  const max = track.scrollWidth - track.clientWidth - 2;
+  // Hide the arrows when every card already fits on screen
+  document.getElementById('carousel-controls').classList.toggle('hidden', max <= 0);
+  [
+    [prev, track.scrollLeft > 2],
+    [next, track.scrollLeft < max],
+  ].forEach(([btn, active]) => {
+    btn.disabled = !active;
+    btn.classList.toggle('bg-brand', active);
+    btn.classList.toggle('border-brand', active);
+    btn.classList.toggle('opacity-50', !active);
+  });
+}
+
+if (track && prev && next) {
+  const step = () => track.firstElementChild.getBoundingClientRect().width + 24;
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('scroll', updateCarouselButtons, { passive: true });
+  window.addEventListener('resize', updateCarouselButtons);
+  updateCarouselButtons();
+}
+
+// ---------- Pricing: monthly / yearly ----------
+const billing = document.getElementById('billing-toggle');
+const knob = document.getElementById('billing-knob');
+
+if (billing) {
+  billing.addEventListener('click', () => {
+    const yearly = billing.getAttribute('aria-checked') !== 'true';
+    billing.setAttribute('aria-checked', String(yearly));
+    knob.classList.toggle('translate-x-5', yearly);
+    document.querySelectorAll('[data-monthly]').forEach((el) => {
+      el.textContent = yearly ? el.dataset.yearly : el.dataset.monthly;
+    });
+    document.querySelectorAll('.period').forEach((el) => {
+      el.textContent = yearly ? '/year' : '/month';
+    });
+  });
+}
+
+// ---------- Footer year ----------
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
